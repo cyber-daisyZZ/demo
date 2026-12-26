@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* 移动端无衬线字体规范（Switzer + Roboto） */
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* mobile design tokens */
+  --app-primary: #6254ff;
+  --app-primary-alt: #6761ff;
+  --app-t1: #12122a;
+  --app-t2: #616184;
+  --app-t3: #8989ab;
+  --app-t4: #c1c0d8;
+  --app-b1: #333333;
+  --app-b2: #666666;
+  --app-b3: #999999;
+  --app-bg1: #ffffff;
+  --app-bg2: #f7f9fc;
+  --app-bg3: #f5f5fa;
+  --app-chat-bg: #f7f7f7;
+  --app-divider: #ebebf4;
+  --tg-safe-area-inset-top: 0px;
+  --tg-content-safe-area-inset-top: 0px;
+  --app-vh: 100dvh;
+  --container-vh: calc(100dvh - 64px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Switzer', 'Roboto', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #12122a;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.no-tap {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 透明毛玻璃悬浮按钮 */
+.glass-btn {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 0.5px solid rgba(18, 18, 42, 0.08);
+  box-shadow: 0 2px 12px rgba(18, 18, 42, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #eff1f7 25%, #f7f9fc 50%, #eff1f7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-from-right {
+  animation: slideInFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease-out forwards;
+}
+
+@keyframes flashHighlight {
+  0% {
+    background-color: rgba(98, 84, 255, 0.22);
+  }
+  70% {
+    background-color: rgba(98, 84, 255, 0.09);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-message-flash {
+  animation: flashHighlight 1.8s ease-out;
+}
+
+/* Telegram 经典浅绿柔光聊天壁纸 */
+.tg-chat-bg {
+  background-color: #d6e4cc;
+  background-image:
+    radial-gradient(at 18% 12%, rgba(246, 248, 212, 0.72) 0px, transparent 52%),
+    radial-gradient(at 84% 24%, rgba(173, 212, 168, 0.65) 0px, transparent 48%),
+    radial-gradient(at 26% 78%, rgba(182, 219, 173, 0.58) 0px, transparent 50%),
+    radial-gradient(at 82% 84%, rgba(235, 242, 198, 0.7) 0px, transparent 52%);
+}
